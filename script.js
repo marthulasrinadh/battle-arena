@@ -1,9 +1,27 @@
+```javascript
 console.log("BATTLE ARENA SCRIPT LOADED");
 
+// ======================================================
+// PUBLIC BACKEND URL
+// ======================================================
+// IMPORTANT:
+// This must be your PUBLIC Node.js server URL.
+//
+// DO NOT use your Netlify URL here.
+// DO NOT use localhost.
+//
+// Example:
+// const API_URL = "https://battle-arena-api.example.com";
+//
+// Replace the value below after you get your backend URL.
+// ======================================================
 
-// ==========================================
+const API_URL = "https://amazing-genie-1a5be5.netlify.app/ ";
+
+
+// ======================================================
 // REGISTER
-// ==========================================
+// ======================================================
 
 async function registerUser() {
 
@@ -18,6 +36,7 @@ async function registerUser() {
 
     const message =
         document.getElementById("message");
+
 
     message.innerText = "Creating account...";
 
@@ -34,7 +53,7 @@ async function registerUser() {
     try {
 
         const response = await fetch(
-            "/register",
+            `${API_URL}/register`,
             {
                 method: "POST",
 
@@ -51,7 +70,8 @@ async function registerUser() {
         );
 
 
-        const data = await response.json();
+        const data =
+            await response.json();
 
 
         if (response.ok) {
@@ -59,17 +79,21 @@ async function registerUser() {
             message.innerText =
                 "Registration successful!";
 
+
             document.getElementById(
                 "username"
             ).value = "";
+
 
             document.getElementById(
                 "email"
             ).value = "";
 
+
             document.getElementById(
                 "password"
             ).value = "";
+
 
             document.getElementById(
                 "loginEmail"
@@ -85,7 +109,11 @@ async function registerUser() {
 
     } catch (error) {
 
-        console.error(error);
+        console.error(
+            "REGISTER ERROR:",
+            error
+        );
+
 
         message.innerText =
             "Server connection failed.";
@@ -94,9 +122,9 @@ async function registerUser() {
 }
 
 
-// ==========================================
+// ======================================================
 // LOGIN
-// ==========================================
+// ======================================================
 
 async function loginUser() {
 
@@ -105,10 +133,12 @@ async function loginUser() {
             "loginEmail"
         ).value.trim();
 
+
     const password =
         document.getElementById(
             "loginPassword"
         ).value;
+
 
     const message =
         document.getElementById(
@@ -116,7 +146,8 @@ async function loginUser() {
         );
 
 
-    message.innerText = "Logging in...";
+    message.innerText =
+        "Logging in...";
 
 
     if (!email || !password) {
@@ -130,11 +161,8 @@ async function loginUser() {
 
     try {
 
-        // IMPORTANT:
-        // Relative URL works on ANY public domain.
-
         const response = await fetch(
-            "/login",
+            `${API_URL}/login`,
             {
                 method: "POST",
 
@@ -171,6 +199,7 @@ async function loginUser() {
                 })
             );
 
+
             showDashboard(
                 data.username
             );
@@ -190,6 +219,7 @@ async function loginUser() {
             error
         );
 
+
         message.innerText =
             "Server connection failed.";
 
@@ -197,31 +227,59 @@ async function loginUser() {
 }
 
 
-// ==========================================
+// ======================================================
 // SHOW DASHBOARD
-// ==========================================
+// ======================================================
 
 function showDashboard(username) {
 
-    document.getElementById(
-        "authPage"
-    ).style.display = "none";
+    const authPage =
+        document.getElementById(
+            "authPage"
+        );
 
-    document.getElementById(
-        "dashboard"
-    ).style.display = "block";
 
-    document.getElementById(
-        "welcomePlayer"
-    ).innerText =
-        "Welcome, " + username + "!";
+    const dashboard =
+        document.getElementById(
+            "dashboard"
+        );
+
+
+    const welcomePlayer =
+        document.getElementById(
+            "welcomePlayer"
+        );
+
+
+    if (authPage) {
+
+        authPage.style.display =
+            "none";
+
+    }
+
+
+    if (dashboard) {
+
+        dashboard.style.display =
+            "block";
+
+    }
+
+
+    if (welcomePlayer) {
+
+        welcomePlayer.innerText =
+            "Welcome, " + username + "!";
+
+    }
 
 }
 
 
-// ==========================================
+// ======================================================
 // LOGOUT
-// ==========================================
+// ======================================================
 
 function logout() {
 
@@ -229,32 +287,79 @@ function logout() {
         "battleArenaUser"
     );
 
-    document.getElementById(
-        "dashboard"
-    ).style.display = "none";
 
-    document.getElementById(
-        "authPage"
-    ).style.display = "block";
+    const dashboard =
+        document.getElementById(
+            "dashboard"
+        );
 
-    document.getElementById(
-        "loginEmail"
-    ).value = "";
 
-    document.getElementById(
-        "loginPassword"
-    ).value = "";
+    const authPage =
+        document.getElementById(
+            "authPage"
+        );
 
-    document.getElementById(
-        "loginMessage"
-    ).innerText = "";
+
+    const loginEmail =
+        document.getElementById(
+            "loginEmail"
+        );
+
+
+    const loginPassword =
+        document.getElementById(
+            "loginPassword"
+        );
+
+
+    const loginMessage =
+        document.getElementById(
+            "loginMessage"
+        );
+
+
+    if (dashboard) {
+
+        dashboard.style.display =
+            "none";
+
+    }
+
+
+    if (authPage) {
+
+        authPage.style.display =
+            "block";
+
+    }
+
+
+    if (loginEmail) {
+
+        loginEmail.value = "";
+
+    }
+
+
+    if (loginPassword) {
+
+        loginPassword.value = "";
+
+    }
+
+
+    if (loginMessage) {
+
+        loginMessage.innerText = "";
+
+    }
 
 }
 
 
-// ==========================================
+// ======================================================
 // CHECK SAVED LOGIN
-// ==========================================
+// ======================================================
 
 window.addEventListener(
     "DOMContentLoaded",
@@ -265,24 +370,41 @@ window.addEventListener(
                 "battleArenaUser"
             );
 
-        if (savedUser) {
 
-            try {
+        if (!savedUser) {
 
-                const user =
-                    JSON.parse(savedUser);
+            return;
+
+        }
+
+
+        try {
+
+            const user =
+                JSON.parse(
+                    savedUser
+                );
+
+
+            if (user.username) {
 
                 showDashboard(
                     user.username
                 );
 
-            } catch (error) {
-
-                localStorage.removeItem(
-                    "battleArenaUser"
-                );
-
             }
+
+        } catch (error) {
+
+            console.error(
+                "SAVED LOGIN ERROR:",
+                error
+            );
+
+
+            localStorage.removeItem(
+                "battleArenaUser"
+            );
 
         }
 
@@ -290,39 +412,67 @@ window.addEventListener(
 );
 
 
-// ==========================================
-// GAME BUTTONS
-// ==========================================
+// ======================================================
+// GAME
+// ======================================================
 
 function startGame() {
 
-    document.getElementById(
-        "gameMessage"
-    ).innerText =
-        "🎮 Battle starting...";
+    const gameMessage =
+        document.getElementById(
+            "gameMessage"
+        );
+
+
+    if (gameMessage) {
+
+        gameMessage.innerText =
+            "🎮 Battle starting...";
+
+    }
 
 }
 
 
 function createRoom() {
 
-    document.getElementById(
-        "gameMessage"
-    ).innerText =
-        "🏠 Room creation coming soon.";
+    const gameMessage =
+        document.getElementById(
+            "gameMessage"
+        );
+
+
+    if (gameMessage) {
+
+        gameMessage.innerText =
+            "🏠 Room creation coming soon.";
+
+    }
 
 }
 
 
 function joinRoom() {
 
-    document.getElementById(
-        "gameMessage"
-    ).innerText =
-        "🚪 Enter a room code to join.";
+    const gameMessage =
+        document.getElementById(
+            "gameMessage"
+        );
+
+
+    if (gameMessage) {
+
+        gameMessage.innerText =
+            "🚪 Enter a room code to join.";
+
+    }
 
 }
 
+
+// ======================================================
+// PROFILE
+// ======================================================
 
 function showProfile() {
 
@@ -331,27 +481,68 @@ function showProfile() {
             "battleArenaUser"
         );
 
-    if (!savedUser) return;
 
-    const user =
-        JSON.parse(savedUser);
+    if (!savedUser) {
 
-    document.getElementById(
-        "gameMessage"
-    ).innerText =
-        "👤 Username: " +
-        user.username +
-        " | Email: " +
-        user.email;
+        return;
+
+    }
+
+
+    try {
+
+        const user =
+            JSON.parse(
+                savedUser
+            );
+
+
+        const gameMessage =
+            document.getElementById(
+                "gameMessage"
+            );
+
+
+        if (gameMessage) {
+
+            gameMessage.innerText =
+                "👤 Username: " +
+                user.username +
+                " | Email: " +
+                user.email;
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "PROFILE ERROR:",
+            error
+        );
+
+    }
 
 }
 
+
+// ======================================================
+// LEADERBOARD
+// ======================================================
 
 function showLeaderboard() {
 
-    document.getElementById(
-        "gameMessage"
-    ).innerText =
-        "🏆 Leaderboard coming soon.";
+    const gameMessage =
+        document.getElementById(
+            "gameMessage"
+        );
+
+
+    if (gameMessage) {
+
+        gameMessage.innerText =
+            "🏆 Leaderboard coming soon.";
+
+    }
 
 }
+```
