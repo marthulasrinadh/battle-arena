@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Battle Arena</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =============================== -->
+    <!-- AUTH PAGE                       -->
+    <!-- =============================== -->
+
+    <div id="authPage">
+
+        <h1>⚔ BATTLE ARENA ⚔</h1>
+
+        <p>Enter the battlefield</p>
+
+
+        <!-- REGISTER -->
+
+        <div class="box">
+
+            <h2>CREATE ACCOUNT</h2>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <button
+                type="button"
+                onclick="registerUser()"
+            >
+                REGISTER
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- LOGIN -->
+
+        <div class="box">
+
+            <h2>LOGIN</h2>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email"
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+            >
+
+            <button
+                type="button"
+                onclick="loginUser()"
+            >
+                LOGIN
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- DASHBOARD                       -->
+    <!-- =============================== -->
+
+    <div
+        id="dashboard"
+        style="display: none;"
+    >
+
+        <div class="game-header">
+
+            <h1>⚔ BATTLE ARENA ⚔</h1>
+
+            <p id="welcomePlayer"></p>
+
+        </div>
+
+
+        <div class="dashboard-container">
+
+            <button
+                type="button"
+                onclick="startGame()"
+            >
+                🎮 PLAY BATTLE
+            </button>
+
+
+            <button
+                type="button"
+                onclick="createRoom()"
+            >
+                🏠 CREATE ROOM
+            </button>
+
+
+            <button
+                type="button"
+                onclick="joinRoom()"
+            >
+                🚪 JOIN ROOM
+            </button>
+
+
+            <button
+                type="button"
+                onclick="showProfile()"
+            >
+                👤 PROFILE
+            </button>
+
+
+            <button
+                type="button"
+                onclick="showLeaderboard()"
+            >
+                🏆 LEADERBOARD
+            </button>
+
+
+            <button
+                type="button"
+                onclick="logout()"
+            >
+                🚪 LOGOUT
+            </button>
+
+        </div>
+
+
+        <div id="gameMessage"></div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
